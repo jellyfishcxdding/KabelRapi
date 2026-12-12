@@ -1,0 +1,120 @@
+{
+  "showcase": [
+    {
+      "id": "wfh-kemanggisan",
+      "category": "WFH Desk + Monitor",
+      "title": "Minimalist WFH Coding Desk — Kemanggisan, Jakarta Barat",
+      "beforeLabel": "Tangled Floor Setup",
+      "afterLabel": "Steel Tray + Orange Velcro",
+      "beforeImage": "https://www.figma.com/api/mcp/asset/d4fcfb4b-299a-4445-b2bc-179e863e52bc/49b0c.png",
+      "afterImage": "https://www.figma.com/api/mcp/asset/d4fcfb4b-299a-4445-b2bc-179e863e52bc/d94af.png"
+    },
+    {
+      "id": "student-kos",
+      "category": "Kost & Student",
+      "title": "Computer Science Student Kos Setup — BINUS Syahdan",
+      "beforeLabel": "Loose Charger Loops",
+      "afterLabel": "Labeled Dock and Tray",
+      "beforeImage": "https://www.figma.com/api/mcp/asset/d4fcfb4b-299a-4445-b2bc-179e863e52bc/4f671.png",
+      "afterImage": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "living-room-media",
+      "category": "Living Room + Desk",
+      "title": "Apartment Living Room Media Wall — Serpong, Tangerang",
+      "beforeLabel": "Exposed Media Cables",
+      "afterLabel": "Concealed Media Routing",
+      "beforeImage": "https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=900&q=82",
+      "afterImage": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "under-desk-rack",
+      "category": "Under-Desk Rack",
+      "title": "Dual-Monitor Standing Desk — Jakarta Selatan",
+      "beforeLabel": "Cables on the Floor",
+      "afterLabel": "Ventilated Steel Cable Tray",
+      "beforeImage": "https://www.figma.com/api/mcp/asset/d4fcfb4b-299a-4445-b2bc-179e863e52bc/49b0c.png",
+      "afterImage": "https://www.figma.com/api/mcp/asset/d4fcfb4b-299a-4445-b2bc-179e863e52bc/d94af.png"
+    },
+    {
+      "id": "office-pod",
+      "category": "Office Pod",
+      "title": "Boutique Design Agency 6-Desk Pod — Senopati, Jakarta Selatan",
+      "beforeLabel": "Shared Floor Extensions",
+      "afterLabel": "Modular Desk Trunking",
+      "beforeImage": "https://www.figma.com/api/mcp/asset/d4fcfb4b-299a-4445-b2bc-179e863e52bc/924e4.png",
+      "afterImage": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "creative-studio",
+      "category": "Creative Studio",
+      "title": "Creative Studio Audio and Camera Desk — Kebon Jeruk",
+      "beforeLabel": "Mixed Signal and Power Cables",
+      "afterLabel": "Separated AC and Audio Runs",
+      "beforeImage": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=82",
+      "afterImage": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=82"
+    }
+  ],
+  "transformations": [
+    {
+      "id": "office-tower-jkt",
+      "title": "Menara Perkantoran Jakarta",
+      "client": "PT Graha Sentosa",
+      "summary": "Ribuan kabel data acak di ruang server kami tertata rapi dan berlabel dalam dua hari.",
+      "cablesManaged": 2400,
+      "durationDays": 2,
+      "beforeImage": "/images/before-office.svg",
+      "afterImage": "/images/after-office.svg"
+    },
+    {
+      "id": "data-center-bdg",
+      "title": "Pusat Data Bandung",
+      "client": "Nusantara Cloud",
+      "summary": "Jalur kabel fiber dan power dipisah, diberi jalur khusus, dan didokumentasikan penuh.",
+      "cablesManaged": 5200,
+      "durationDays": 4,
+      "beforeImage": "/images/before-datacenter.svg",
+      "afterImage": "/images/after-datacenter.svg"
+    },
+    {
+      "id": "retail-sby",
+      "title": "Gerai Ritel Surabaya",
+      "client": "Toko Makmur Group",
+      "summary": "Kabel kasir, CCTV, dan jaringan dirapikan tanpa mengganggu jam operasional toko.",
+      "cablesManaged": 860,
+      "durationDays": 1,
+      "beforeImage": "/images/before-retail.svg",
+      "afterImage": "/images/after-retail.svg"
+    },
+    {
+      "id": "factory-bekasi",
+      "title": "Pabrik Manufaktur Bekasi",
+      "client": "Indo Mesin Jaya",
+      "summary": "Kabel mesin produksi diberi tray dan pelabelan standar industri untuk keamanan.",
+      "cablesManaged": 3100,
+      "durationDays": 3,
+      "beforeImage": "/images/before-factory.svg",
+      "afterImage": "/images/after-factory.svg"
+    }
+  ],
+  "services": [
+    {
+      "id": "assessment",
+      "title": "Audit & Asesmen Kabel",
+      "description": "Kami memetakan seluruh jalur kabel Anda dan menyusun rencana penataan yang aman.",
+      "icon": "clipboard"
+    },
+    {
+      "id": "organizing",
+      "title": "Penataan & Pelabelan",
+      "description": "Setiap kabel dirapikan, diberi jalur, dan dilabeli agar mudah dilacak di kemudian hari.",
+      "icon": "cable"
+    },
+    {
+      "id": "maintenance",
+      "title": "Perawatan Berkala",
+      "description": "Kunjungan rutin menjaga instalasi tetap rapi seiring pertumbuhan kebutuhan Anda.",
+      "icon": "shield"
+    }
+  ]
+}
