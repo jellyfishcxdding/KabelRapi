@@ -1,16 +1,35 @@
-��# React + Vite
+# KabelRapi
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack web application for a desk cable management and workspace organization service. Users can browse before-and-after workspace transformations by category and book a personalized desk audit session.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swcuses [SWC](https://swc.rs/)
+- **Transformation Showcase:** Browse real desk setup transformations filtered by workspace category (e.g., *Kost & Student*, *Home Office*, *Gaming Setup*) with before/after comparisons.
+- **Desk Audit Booking Flow:** Interactive multi-step booking form with client-side and server-side Pydantic validation, rate limiting, and booking confirmation tracking.
+- **RESTful API Architecture:** Decoupled React frontend communicating with a FastAPI backend connected to Supabase PostgreSQL.
+- **Database Security:** Configured with Supabase Row Level Security (RLS) policies to separate public read access from protected booking records.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React, Vite, Tailwind CSS
+- **Backend:** Python, FastAPI, Pydantic, Uvicorn
+- **Database & Security:** Supabase (PostgreSQL, Row Level Security)
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.ioin your project.
+```text
+KabelRapi/
+├── client/                 # React + Vite frontend
+│   ├── src/
+│   │   ├── components/     # Reusable UI components
+│   │   ├── pages/          # Route pages (Home, Transformations, Booking)
+│   │   └── services/       # API client & endpoint wrappers
+│   └── .env.example
+├── server/                 # FastAPI backend
+│   ├── app/
+│   │   ├── api/            # Versioned API routes (/api/v1)
+│   │   ├── core/           # Config, CORS, rate limiting
+│   │   ├── schemas/        # Pydantic request/response models
+│   │   └── services/       # Supabase database queries
+│   └── .env.example
+└── README.md
