@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import useScrollReveal from '../hooks/useScrollReveal.js'
+import { getTransformationCases } from '../services/transformationCases.js'
 
 export default function TransformationsPage() {
   const revealRef = useScrollReveal()
@@ -14,18 +15,9 @@ export default function TransformationsPage() {
 
     async function loadCases() {
       try {
-        const response = await fetch('/data/showcase.json')
-        if (!response.ok) throw new Error('Could not load transformation case studies.')
-        const data = await response.json()
-        const showcase = Array.isArray(data) ? data : data.showcase ?? data.transformations
-        if (!Array.isArray(showcase)) throw new Error('Showcase data has an invalid format.')
+        const showcase = await getTransformationCases()
         if (isMounted) {
-          setCases(showcase.map((item) => ({
-            ...item,
-            category: item.category ?? 'Office Pod',
-            beforeLabel: item.beforeLabel ?? 'Before cable cleanup',
-            afterLabel: item.afterLabel ?? 'After cable cleanup',
-          })))
+          setCases(showcase)
         }
       } catch (error) {
         if (isMounted) setLoadError(error.message)
@@ -39,9 +31,10 @@ export default function TransformationsPage() {
   }, [])
 
   const categories = ['All Designs', 'Kost & Student', 'WFH Desk + Monitor', 'Living Room + Desk', 'Under-Desk Rack', 'Office Pod', 'Creative Studio']
-  const visibleCases = activeCategory === 'All Designs'
-    ? cases
-    : cases.filter((item) => item.category === activeCategory)
+  let visibleCases = cases
+  if (activeCategory !== 'All Designs') {
+    visibleCases = cases.filter((item) => item.category === activeCategory)
+  }
   const activeCase = visibleCases[activeIndex]
 
   function changeCategory(category) {
@@ -52,6 +45,29 @@ export default function TransformationsPage() {
   function changeCase(direction) {
     if (visibleCases.length < 2) return
     setActiveIndex((index) => (index + direction + visibleCases.length) % visibleCases.length)
+  }
+
+  let featuredContent
+  if (loadError) {
+    featuredContent = <p className="carousel-error" role="alert">{loadError}</p>
+  } else if (!activeCase) {
+    featuredContent = <p className="carousel-state">No case studies in this category yet.</p>
+  } else {
+    featuredContent = (
+      <>
+        <div className="featured-heading">
+          <strong>Case #{String(cases.indexOf(activeCase) + 1).padStart(2, '0')}: {activeCase.title}</strong>
+          <div>
+            <button type="button" aria-label="Previous case" onClick={() => changeCase(-1)} disabled={visibleCases.length < 2}>‹</button>
+            <button type="button" aria-label="Next case" onClick={() => changeCase(1)} disabled={visibleCases.length < 2}>›</button>
+          </div>
+        </div>
+        <div className="case-images">
+          <div className="case-image"><img src={activeCase.beforeImage} alt={`${activeCase.title} before cable management`} /><span className="image-label before">BEFORE: {activeCase.beforeLabel}</span></div>
+          <div className="case-image"><img src={activeCase.afterImage} alt={`${activeCase.title} after cable management`} /><span className="image-label after">AFTER: {activeCase.afterLabel}</span></div>
+        </div>
+      </>
+    )
   }
 
   return (
@@ -77,25 +93,7 @@ export default function TransformationsPage() {
       </section>
       <section className="section featured-case">
         <div className="container reveal-section" ref={revealRef}>
-          {loadError ? (
-            <p className="carousel-error" role="alert">{loadError}</p>
-          ) : !activeCase ? (
-            <p className="carousel-state">No case studies in this category yet.</p>
-          ) : (
-            <>
-              <div className="featured-heading">
-                <strong>Case #{String(cases.indexOf(activeCase) + 1).padStart(2, '0')}: {activeCase.title}</strong>
-                <div>
-                  <button type="button" aria-label="Previous case" onClick={() => changeCase(-1)} disabled={visibleCases.length < 2}>‹</button>
-                  <button type="button" aria-label="Next case" onClick={() => changeCase(1)} disabled={visibleCases.length < 2}>›</button>
-                </div>
-              </div>
-              <div className="case-images">
-                <div className="case-image"><img src={activeCase.beforeImage} alt={`${activeCase.title} before cable management`} /><span className="image-label before">BEFORE: {activeCase.beforeLabel}</span></div>
-                <div className="case-image"><img src={activeCase.afterImage} alt={`${activeCase.title} after cable management`} /><span className="image-label after">AFTER: {activeCase.afterLabel}</span></div>
-              </div>
-            </>
-          )}
+          {featuredContent}
         </div>
       </section>
       <section className="section recent-section">
